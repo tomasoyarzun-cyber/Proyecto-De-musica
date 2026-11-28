@@ -12,7 +12,7 @@
 ## 3. Acceso al proyecto y despliegue (IP pública)
 El proyecto se encuentra en la nube de AWS utilizando una instancia EC2 con el servidor web nginx.
 IP pública (Elástica) de la aplicación:
-**http://44.221.209.252/**.
+**http://44.205.29.13/**.
 
 ## 4. Rutas y vistas implementadas
 * **Ruta principal (/)**: 

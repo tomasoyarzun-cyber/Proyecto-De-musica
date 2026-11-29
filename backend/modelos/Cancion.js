@@ -1,0 +1,23 @@
+const mongoose = require('mongoose');
+const cancionSchema = new mongoose.Schema({
+  titulo: {
+    type: String,
+    required: true,
+    trim: true
+  },
+  artista: {
+    type: String,
+    required: true,
+    trim: true
+  },
+  genero: {
+    type: String,
+    required: true,
+    trim: true
+  },
+  año: {
+    type: Number,
+    required: true
+  }
+});
+module.exports = mongoose.model('Cancion', cancionSchema);

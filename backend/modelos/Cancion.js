@@ -15,7 +15,7 @@ const cancionSchema = new mongoose.Schema({
     required: true,
     trim: true
   },
-  año: {
+  anio: {
     type: Number,
     required: true
   }

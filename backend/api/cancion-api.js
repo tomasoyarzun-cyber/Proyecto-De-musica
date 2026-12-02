@@ -50,6 +50,14 @@ function crearRouterCanciones(cancionServicio) {
       next(err);
     }
   });
+  router.patch('/:id', async (req, res, next) => {
+    try {
+      const actualizada = await cancionServicio.actualizar(req.params.id, req.body);
+      res.status(200).json(actualizada);
+    } catch (err) {
+      next(err);
+    }
+  });
 
   return router;
 }

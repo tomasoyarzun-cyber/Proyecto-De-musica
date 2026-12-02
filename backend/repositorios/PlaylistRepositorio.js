@@ -25,6 +25,10 @@ class PlaylistRepositorio{
     const doc = await Playlist.findByIdAndDelete(id);
     return doc !== null;
   }
+  async listar(){
+    const docs = await Playlist.find().lean();
+    return docs.map((doc) => this.formatear(doc));
+  }
   formatear(doc){
     if (!doc) return null;
     const { _id, __v, ...resto } = doc;

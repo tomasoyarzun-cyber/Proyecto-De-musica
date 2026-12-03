@@ -43,6 +43,18 @@ class AuthService{
     const token = jwt.sign({correo: usuario.correo }, this.secreto, {subject: usuario.id,expiresIn: this.expira,});
     return { token };
   }
+
+  verificar(token){
+    try{
+      const { sub, correo } = jwt.verify(token, this.secreto, { algorithms: ['HS256'] });
+      return { id: sub, correo };
+    } catch (err){
+      if (err.name === 'TokenExpiredError'){
+        throw new CredencialesInvalidas('El token venció');
+      }
+      throw new CredencialesInvalidas('Token inválido');
+    }
+  }
 }
 
 module.exports = AuthService;

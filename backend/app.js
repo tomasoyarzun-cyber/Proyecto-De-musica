@@ -2,6 +2,7 @@ const express = require('express');
 const logger = require('./middleware/logger');
 const notfound = require('./middleware/notfound');
 const errorhandler = require('./middleware/errorhandler');
+const crearExigirToken = require('./middleware/auth.middleware');
 const CancionRepositorio = require('./repositorios/cancionrepositorio');
 const CancionService = require('./services/cancionservice');
 const crearRouterCanciones = require('./api/cancion-api');
@@ -25,8 +26,10 @@ const playlistservice = new PlaylistService(playlistRepositorio);
 const cancionservice = new CancionService(cancionRepositorio);
 const authservice = new AuthService(usuarioRepositorio);
 
-app.use('/api/playlists', crearPlaylistRouter(playlistservice));
-app.use('/api/canciones', crearRouterCanciones(cancionservice));
+const exigirToken = crearExigirToken(authservice);
+
+app.use('/api/playlists', exigirToken, crearPlaylistRouter(playlistservice));
+app.use('/api/canciones', exigirToken, crearRouterCanciones(cancionservice));
 app.use('/api/auth', crearAuthRouter(authservice));
 
 app.get('/', (req, res) => {

@@ -11,6 +11,14 @@ function crearAuthRouter(auth){
     }
   });
 
+  router.post('/login', async (req, res, next) => {
+    try{
+      res.status(200).json(await auth.login(req.body));
+    } catch (err){
+      next(err);
+    }
+  });
+
   return router;
 }
 

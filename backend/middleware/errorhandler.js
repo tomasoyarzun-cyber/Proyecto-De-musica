@@ -18,6 +18,10 @@ function errorHandler(err, req, res, next) {
   }
 
   if (typeof err.status === 'number' && err.status >= 400 && err.status < 600) {
+    if(err.status === 401){
+      res.set('WWW-Authenticate', 'Bearer');
+    }
+    
     const mensaje = err.status >= 500 ? 'Error interno del servidor' : err.message;
     return res.status(err.status).json({ error: mensaje });
   }
@@ -25,4 +29,4 @@ function errorHandler(err, req, res, next) {
   return res.status(500).json({ error: 'Error interno del servidor' });
 }
 
-module.exports = errorHandler;
+module.exports = errorHandler;     

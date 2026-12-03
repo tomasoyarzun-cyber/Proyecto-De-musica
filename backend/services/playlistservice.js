@@ -1,78 +1,88 @@
-class PlaylistService {
-  constructor(playlistRepo) {
+const {
+  DatosInvalidos,
+  PlaylistNoEncontrada,
+  AccesoDenegado
+} = require('../errores/errores');
+
+const ID_VALIDO = /^[0-9a-fA-F]{24}$/;
+
+class PlaylistService{
+  constructor(playlistRepo){
+    if (!playlistRepo) {
+      throw new Error('PlaylistService requiere un repositorio');
+    }
     this.playlistRepo = playlistRepo;
   }
 
-  async listar(usuarioId) {
-    if (usuarioId) {
-      return await this.playlistRepo.listarPorUsuario(usuarioId);
+  _validar(datos, completo){
+    if (!datos || typeof datos !== 'object' || Array.isArray(datos)){
+      throw new DatosInvalidos('El cuerpo debe ser un objeto JSON');
     }
-    return await this.playlistRepo.listar();
+    const payload = {};
+
+    if (datos.nombre === undefined){
+      if (completo) throw new DatosInvalidos('Falta el campo nombre');
+    } else {
+      if (typeof datos.nombre !== 'string' || datos.nombre.trim() === ''){
+        throw new DatosInvalidos('El nombre debe ser un texto no vacío');
+      }
+      if (datos.nombre.trim().length > 100){
+        throw new DatosInvalidos('El nombre no puede superar los 100 caracteres');
+      }
+      payload.nombre = datos.nombre.trim();
+    }
+
+    if (datos.descripcion === undefined){
+      if (completo) payload.descripcion = '';
+    } else{
+      if (typeof datos.descripcion !== 'string'){
+        throw new DatosInvalidos('La descripción debe ser un texto');
+      }
+      payload.descripcion = datos.descripcion.trim();
+    }
+
+    if (datos.canciones === undefined){
+      if (completo) payload.canciones = [];
+    } else {
+      if (!Array.isArray(datos.canciones) || !datos.canciones.every((c) => typeof c === 'string' && ID_VALIDO.test(c))){
+        throw new DatosInvalidos('canciones debe ser una lista de ids válidos');
+      }
+      payload.canciones = datos.canciones;
+    }
+
+    if (!completo && Object.keys(payload).length === 0){
+      throw new DatosInvalidos('Debes enviar al menos un campo para modificar');
+    }
+    return payload;
   }
 
-  async obtenerPorId(id) {
+  async _obtenerPropia(id, usuarioId){
     const playlist = await this.playlistRepo.obtenerPorId(id);
-    if (!playlist) {
-      const err = new Error('Playlist no encontrada');
-      err.status = 404;
-      throw err;
-    }
+    if (!playlist) throw new PlaylistNoEncontrada(id);
+    if (playlist.usuarioId !== String(usuarioId)) throw new AccesoDenegado();
     return playlist;
   }
-
-  async crear(datos) {
-    if (!datos || typeof datos.nombre !== 'string' || !datos.nombre.trim()) {
-      const err = new Error('Datos o identificador inválidos');
-      err.status = 400;
-      throw err;
-    }
-
-    return await this.playlistRepo.crearPlaylist({
-      ...datos,
-      nombre: datos.nombre.trim()
-    });
+  async listar(usuarioId){
+    return this.playlistRepo.listarPorUsuario(usuarioId);
   }
-
-  async actualizar(id, datos, parcial = false) {
-    if (!datos || typeof datos !== 'object' || Object.keys(datos).length === 0) {
-      const err = new Error('Datos o identificador inválidos');
-      err.status = 400;
-      throw err;
-    }
-
-    if (!parcial && (typeof datos.nombre !== 'string' || !datos.nombre.trim())) {
-      const err = new Error('Datos o identificador inválidos');
-      err.status = 400;
-      throw err;
-    }
-
-    const payload = { ...datos };
-    if (payload.nombre !== undefined) {
-      if (typeof payload.nombre !== 'string' || !payload.nombre.trim()) {
-        const err = new Error('Datos o identificador inválidos');
-        err.status = 400;
-        throw err;
-      }
-      payload.nombre = payload.nombre.trim();
-    }
-
+  async obtenerPorId(id, usuarioId){
+    return this._obtenerPropia(id, usuarioId);
+  }
+  async crear(datos, usuarioId){
+    const payload = this._validar(datos, true);
+    return this.playlistRepo.crearPlaylist({ ...payload, usuarioId });
+  }
+  async actualizar(id, datos, usuarioId, parcial = false){
+    await this._obtenerPropia(id, usuarioId);
+    const payload = this._validar(datos, !parcial);
     const actualizada = await this.playlistRepo.actualizar(id, payload);
-    if (!actualizada) {
-      const err = new Error('Playlist no encontrada');
-      err.status = 404;
-      throw err;
-    }
+    if (!actualizada) throw new PlaylistNoEncontrada(id);
     return actualizada;
   }
-
-  async eliminar(id) {
+  async eliminar(id, usuarioId){
+    await this._obtenerPropia(id, usuarioId);
     const eliminada = await this.playlistRepo.eliminar(id);
-    if (!eliminada) {
-      const err = new Error('Playlist no encontrada');
-      err.status = 404;
-      throw err;
-    }
-    return eliminada;
+    if (!eliminada) throw new PlaylistNoEncontrada(id);
   }
 }
 

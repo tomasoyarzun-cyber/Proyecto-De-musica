@@ -5,8 +5,6 @@ function crearPlaylistRouter(playlistService) {
 
   router.get('/', async (req, res, next) => {
     try {
-      const usuarioId = req.usuario ? req.usuario.id : null;
-      const items = await playlistService.listar(usuarioId);
       res.status(200).json(items);
     } catch (err) {
       next(err);
@@ -15,7 +13,6 @@ function crearPlaylistRouter(playlistService) {
 
   router.get('/:id', async (req, res, next) => {
     try {
-      const item = await playlistService.obtenerPorId(req.params.id);
       res.status(200).json(item);
     } catch (err) {
       next(err);
@@ -24,11 +21,9 @@ function crearPlaylistRouter(playlistService) {
 
   router.post('/', async (req, res, next) => {
     try {
-      const creada = await playlistService.crear(req.body);
-      if (creada && creada.id) {
-        res.set('Location', `${req.baseUrl}/${creada.id}`);
+      const creada = await playlistService.crear(req.body, req.usuario.id);
+      res.status(201).location(`${req.baseUrl}/${creada.id}`).json(creada);
       }
-      res.status(201).json(creada);
     } catch (err) {
       next(err);
     }
@@ -36,8 +31,7 @@ function crearPlaylistRouter(playlistService) {
 
   router.put('/:id', async (req, res, next) => {
     try {
-      const actualizada = await playlistService.actualizar(req.params.id, req.body, false);
-      res.status(200).json(actualizada);
+      res.status(200).json(await playlistService.actualizar(req.params.id, req.body, req.usuario.id, false));
     } catch (err) {
       next(err);
     }
@@ -45,8 +39,7 @@ function crearPlaylistRouter(playlistService) {
 
   router.patch('/:id', async (req, res, next) => {
     try {
-      const actualizada = await playlistService.actualizar(req.params.id, req.body, true);
-      res.status(200).json(actualizada);
+      res.status(200).json(await playlistService.actualizar(req.params.id, req.body, req.usuario.id, true));
     } catch (err) {
       next(err);
     }
@@ -54,7 +47,7 @@ function crearPlaylistRouter(playlistService) {
 
   router.delete('/:id', async (req, res, next) => {
     try {
-      await playlistService.eliminar(req.params.id);
+      await playlistService.eliminar(req.params.id, req.usuario.id);
       res.status(204).send();
     } catch (err) {
       next(err);

@@ -2,7 +2,7 @@ const Playlist = require('../modelos/Playlist');
 
 class PlaylistRepositorio{
   async listarPorUsuario(usuarioId){
-    const docs = await Playlist.find({ usuarioId }).lean();
+    const docs = await Playlist.find({ usuarioId }).sort({ _id: 1 }).lean();
     return docs.map((doc) => this.formatear(doc));
   }
   async obtenerPorId(id){
@@ -25,14 +25,13 @@ class PlaylistRepositorio{
     const doc = await Playlist.findByIdAndDelete(id);
     return doc !== null;
   }
-  async listar(){
-    const docs = await Playlist.find().lean();
-    return docs.map((doc) => this.formatear(doc));
-  }
   formatear(doc){
     if (!doc) return null;
-    const { _id, __v, ...resto } = doc;
-    return { id: _id.toString(), ...resto };
+    const { _id, __v, usuarioId, canciones = [], ...resto } = doc;
+    return { id: _id.toString(), ...resto, 
+      canciones: canciones.map(String),
+      usuarioId: String(usuarioId)
+    };
   }
 }
 

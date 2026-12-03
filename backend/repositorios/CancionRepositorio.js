@@ -1,4 +1,4 @@
-const Cancion = require('../modelos/cancion');
+const Cancion = require('../modelos/Cancion');
 
 class CancionRepositorio {
     async obtenerTodasLasCanciones() {

@@ -44,7 +44,7 @@ Las variables requeridas son:
 Para que el equipo de ayudantes pueda verificar el funcionamiento del Login y acceder a los endpoints protegidos, utilicen las siguientes credenciales:
 * **Correo:** profesor@udp.cl
 * **Contraseña:** profe123
-*(Asegúrense de registrar este usuario en la base de datos de producción antes de la entrega).*
+
 
 ## 6. Diagrama de Arquitectura
 
@@ -88,4 +88,4 @@ Para que el equipo de ayudantes pueda verificar el funcionamiento del Login y ac
   * **Éxito (201):** Devuelve la canción creada.
   * **Error (400):** `{ "error": "Falta el campo título" }`
 
-*(Nota: La API también implementa PUT, PATCH, DELETE para Canciones y rutas equivalentes para Playlists).*
+*(La API también implementa PUT, PATCH, DELETE para Canciones y rutas equivalentes para Playlists).*

@@ -15,7 +15,7 @@ IP pública (Elástica) de la aplicación:
 **http://44.221.209.252/**.
 
 ## 2. Presentación en Video
-* **Enlace al video:** [Aca ponemos el drive]
+* **Enlace al video:** (https://drive.google.com/file/d/1DYZva0u0TPRU2r44QWVi5wZUQNeGHoaw/view?usp=drive_link)
 
 ## 3. Instalación y Ejecución Local
 Para levantar el entorno de desarrollo en una máquina local, ejecuta los siguientes comandos en la terminal:

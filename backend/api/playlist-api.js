@@ -24,7 +24,7 @@ function crearPlaylistRouter(playlistService) {
       const creada = await playlistService.crear(req.body, req.usuario.id);
       res.status(201).location(`${req.baseUrl}/${creada.id}`).json(creada);
       }
-    } catch (err) {
+     catch (err) {
       next(err);
     }
   });

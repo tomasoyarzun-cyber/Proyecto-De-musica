@@ -53,16 +53,14 @@ class CancionServicio {
     return cancion;
   }
   
-  
-
   async crear(datos) {
-    console.log('BODY:', datos);
     this._validarDatos(datos, true);
-    const payload = {
+        const payload = {
       titulo: String(datos.titulo).trim(),
       artista: String(datos.artista).trim(),
       genero: String(datos.genero).trim(),
-      anio: Number(datos.anio)
+      anio: Number(datos.anio),
+      src: datos.src ? String(datos.src).trim() : ''
     };
     return this.cancionRepositorio.crearCancion(payload);
   }
@@ -74,6 +72,7 @@ class CancionServicio {
     if (datos.artista !== undefined) payload.artista = String(datos.artista).trim();
     if (datos.genero !== undefined) payload.genero = String(datos.genero).trim();
     if (datos.anio !== undefined && datos.anio !== '') payload.anio = Number(datos.anio);
+    if (datos.src !== undefined) payload.src = String(datos.src).trim();
 
     const actualizada = await this.cancionRepositorio.actualizar(id, payload);
     if (!actualizada) {

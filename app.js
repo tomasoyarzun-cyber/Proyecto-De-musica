@@ -1,5 +1,5 @@
 document.addEventListener('alpine:init', () => {
-    const repo = new LocalStorageCancionRepository();
+    const repo = new FetchCancionRepository();
     const service = new CancionServicio(repo);
 
     Alpine.data('cancionData', () => cancionController(service));

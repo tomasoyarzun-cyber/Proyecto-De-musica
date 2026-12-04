@@ -15,9 +15,14 @@ const cancionSchema = new mongoose.Schema({
     required: true,
     trim: true
   },
-  anio: {
+    anio: {
     type: Number,
     required: true
+  },
+  src: {
+    type: String,
+    trim: true,
+    default: ''
   }
 });
 module.exports = mongoose.model('Cancion', cancionSchema);

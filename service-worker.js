@@ -1,4 +1,4 @@
-const CACHE_NAME = 'studiopolis-v1';
+const CACHE_NAME = 'studiopolis-v2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -11,7 +11,7 @@ const ASSETS_TO_CACHE = [
   './style.css',
   './app.js',
   './js/repositorios/cancionrepository.js',
-  './js/repositorios/localstoragecancionrepository.js',
+  './js/repositorios/fetchcancionrepository.js',
   './js/servicios/cancionservicio.js',
   './js/controladores/cancioncontroller.js',
   'https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js'
